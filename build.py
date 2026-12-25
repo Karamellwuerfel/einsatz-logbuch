@@ -5,7 +5,11 @@ STORE = 'https://apps.apple.com/de/app/id1663958236'
 PLAY = 'https://play.google.com/store/apps/details?id=de.philippdalheimer.rd_einsatzcodes_rlp'
 MAIL = 'info@dalheimer-it.de'
 
+# Vorschaubild und Adressen für geteilte Links müssen absolut sein.
+BASE = 'https://einsatz-logbuch.dalheimer-it.de/'
+
 def page(file, title, body, desc):
+    url = BASE + ('' if file == 'index.html' else file)
     (HERE / file).write_text(f'''<!doctype html>
 <html lang="de">
 <head>
@@ -13,6 +17,17 @@ def page(file, title, body, desc):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Einsatz-Logbuch">
+<meta property="og:url" content="{url}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="{BASE}img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dein Einsatz-Logbuch für Feuerwehr, Rettungsdienst und Polizei">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
