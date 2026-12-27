@@ -9,7 +9,7 @@ MAIL = 'info@dalheimer-it.de'
 BASE = 'https://einsatz-logbuch.dalheimer-it.de/'
 
 def page(file, title, body, desc):
-    url = BASE + ('' if file == 'index.html' else file)
+    url = BASE + ('' if file == 'index.html' else file[:-5])
     (HERE / file).write_text(f'''<!doctype html>
 <html lang="de">
 <head>
@@ -33,16 +33,16 @@ def page(file, title, body, desc):
 </head>
 <body>
 <header class="nav">
-  <a class="brand" href="index.html"><img src="img/icon.png" alt="">Einsatz-Logbuch</a>
-  <nav><a href="index.html#funktionen">Funktionen</a><a href="index.html#daten">Deine Daten</a><a href="index.html#preise">Premium</a><a href="support.html">Support</a></nav>
-  <a class="nav-cta" href="index.html#laden">App laden</a>
+  <a class="brand" href="/"><img src="img/icon.png" alt="">Einsatz-Logbuch</a>
+  <nav><a href="/#funktionen">Funktionen</a><a href="/#daten">Deine Daten</a><a href="/#preise">Premium</a><a href="/support">Support</a></nav>
+  <a class="nav-cta" href="/#laden">App laden</a>
 </header>
 <main>
 {body}
 </main>
 <footer><div class="wrap">
-  <a class="brand" href="index.html"><img src="img/icon.png" alt="">Einsatz-Logbuch</a>
-  <a href="index.html#faq">Häufige Fragen</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="support.html">Support</a>
+  <a class="brand" href="/"><img src="img/icon.png" alt="">Einsatz-Logbuch</a>
+  <a href="/#faq">Häufige Fragen</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><a href="/support">Support</a>
   <p>Private App, kein offizielles Angebot einer Behörde, Leitstelle oder Hilfsorganisation.<br>Apple, das Apple-Logo und App Store sind Marken von Apple Inc. Google Play und das Google Play-Logo sind Marken von Google LLC.</p>
 </div></footer>
 </body>
@@ -174,7 +174,7 @@ page('index.html', 'Einsatz-Logbuch – dein persönliches Logbuch für jeden Ei
     <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .8-7.9A6 6 0 0 0 6.3 9.6 4.2 4.2 0 0 0 7 18z"/><path d="m3 3 18 18"/></svg><h3>Keine Cloud</h3><p>Dein Logbuch liegt auf deinem Gerät. Es gibt keinen Server von uns, auf den es hochgeladen wird.</p></div>
     <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h3>Dein Backup</h3><p>Eine Datei, auf Wunsch mit Passwort. Du entscheidest, wo du sie ablegst.</p></div>
   </div>
-  <p class="muted text">Für manches braucht die App das Internet, zum Beispiel für die Karte oder wenn du uns Feedback schickst. Welche Daten dabei verschickt werden, steht in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+  <p class="muted text">Für manches braucht die App das Internet, zum Beispiel für die Karte oder wenn du uns Feedback schickst. Welche Daten dabei verschickt werden, steht in der <a href="/datenschutz">Datenschutzerklärung</a>.</p>
 </section>
 
 <section class="wrap" id="preise">
